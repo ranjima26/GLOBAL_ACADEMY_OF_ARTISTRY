@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 // three.js + GSAP robot scene: load only once the user opens enrollment.
 type EnrollmentModalProps = { open: boolean; defaultProgram: string; onClose: () => void };
@@ -56,10 +60,46 @@ function CourseArt({ art, color }: { art: Course["art"]; color: string }) {
 
 export default function Works() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardItemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [course, setCourse] = useState<Course>(courses[0]);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [enrollMounted, setEnrollMounted] = useState(false);
   if (enrollOpen && !enrollMounted) setEnrollMounted(true);
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const items = cardItemRefs.current.filter((el): el is HTMLLIElement => el !== null);
+    if (items.length === 0) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(max-width: 700px), (max-width: 1100px) and (orientation: portrait)", () => {
+      items.forEach((item, idx) => {
+        const fromX = idx % 2 === 0 ? -72 : 72;
+        gsap.fromTo(
+          item,
+          { x: fromX, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1.25,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 88%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
 
   function showCourse(item: Course) {
     setCourse(item);
@@ -72,13 +112,24 @@ export default function Works() {
   }
 
   return (
-    <section id="courses" className={`course-section ${styles.exhibit}`} aria-labelledby="courses-title">
+    <section
+      id="courses"
+      ref={sectionRef}
+      className={`course-section ${styles.exhibit}`}
+      aria-labelledby="courses-title"
+    >
       <h2 id="courses-title" className={styles.heading}>
         Courses<span className={styles.period}>.</span>
       </h2>
       <ul className={styles.wall}>
-        {courses.map((item) => (
-          <li key={item.art} id={`course-${item.art}`}>
+        {courses.map((item, idx) => (
+          <li
+            key={item.art}
+            id={`course-${item.art}`}
+            ref={(el) => {
+              cardItemRefs.current[idx] = el;
+            }}
+          >
             <button
               type="button"
               data-course={item.art}

@@ -245,13 +245,13 @@ export default function StudentShowcase() {
       });
     });
 
-    // Mobile & Portrait: Native CSS sticky 100svh frame inside 210svh section + scrubbed vertical Stack-to-Spread
+    // Mobile & Portrait: Slower, smoother vertical Stack-to-Spread as section travels through viewport
     mm.add("(max-width: 700px), (max-width: 1100px) and (orientation: portrait)", () => {
       setupStackToSpread({
         horizontal: false,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.35,
+        start: "top 78%",
+        end: "bottom 60%",
+        scrub: 1.15,
         pin: false,
         stackAxis: "top",
       });

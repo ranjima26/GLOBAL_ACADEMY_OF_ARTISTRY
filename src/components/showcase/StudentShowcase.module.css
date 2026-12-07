@@ -439,15 +439,17 @@
   }
 }
 
-/* ── Mobile: Sticky 100svh Frame + Vertical Stack-to-Spread Collage ── */
+/* ── Mobile: Vertical Stack-to-Spread Collage (Zero Clipping, Smooth Scrub) ── */
 @media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
   .section {
     width: 100%;
-    min-height: 210svh;
-    height: 210svh;
-    padding: 0;
-    overflow: visible !important;
-    display: block;
+    min-height: 100svh;
+    height: auto;
+    padding: 4.25rem var(--edge, 1.25rem) 3rem;
+    overflow-x: clip !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
 
   .section::before {
@@ -455,67 +457,67 @@
   }
 
   .stickyFrame {
-    position: sticky;
-    top: 0;
+    position: relative;
+    top: auto;
     width: 100%;
-    height: 100svh;
-    padding: 4.5rem var(--edge, 1.25rem) 1.5rem;
+    height: auto;
+    padding: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 0.85rem;
-    overflow: hidden;
+    gap: 1.25rem;
+    overflow: visible;
   }
 
   .heading {
-    font-size: clamp(1.45rem, 6.2vw, 2.2rem);
+    font-size: clamp(1.5rem, 6.4vw, 2.2rem);
   }
 
   .collageStage {
     position: relative;
-    flex: 1;
-    min-height: 0;
-    height: auto;
+    flex: none;
+    min-height: clamp(620px, 92svh, 780px);
+    height: clamp(620px, 92svh, 780px);
     width: 100%;
   }
 
   .cardWrap {
-    width: clamp(135px, 38vw, 185px) !important;
+    width: clamp(135px, 42vw, 185px) !important;
   }
 
   .cardWrap:nth-child(1) {
-    top: 2% !important;
-    left: 10% !important;
+    top: 0% !important;
+    left: 6% !important;
   }
 
   .cardWrap:nth-child(2) {
-    top: 11% !important;
-    left: 42% !important;
+    top: 10% !important;
+    left: 46% !important;
   }
 
   .cardWrap:nth-child(3) {
-    top: 21% !important;
-    left: 8% !important;
+    top: 20% !important;
+    left: 6% !important;
   }
 
   .cardWrap:nth-child(4) {
     top: 31% !important;
-    left: 30% !important;
+    left: 28% !important;
   }
 
   .cardWrap:nth-child(5) {
     top: 42% !important;
-    left: 44% !important;
+    left: 46% !important;
   }
 
   .cardWrap:nth-child(6) {
     top: 52% !important;
-    left: 10% !important;
+    left: 6% !important;
   }
 
   .cardWrap:nth-child(7) {
-    top: 61% !important;
-    left: 36% !important;
+    top: 62% !important;
+    left: 42% !important;
   }
 
   .polaroid {

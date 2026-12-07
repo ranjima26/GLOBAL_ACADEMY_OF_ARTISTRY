@@ -578,6 +578,7 @@
     --gutter: clamp(1.25rem, 5.5vw, 2.5rem);
     width: 100%;
     padding: 4rem var(--gutter) 3rem;
+    overflow-x: clip !important;
   }
 
   .heading {
