@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" fill="none">
+  <rect width="300" height="450" fill="#d7e9e8" />
+  <!-- Shoulders / Sweater -->
+  <path d="M22 450 C22 330, 55 280, 150 280 C245 280, 278 330, 278 450 Z" fill="#21352e" />
+  <!-- Neck -->
+  <rect x="128" y="232" width="44" height="68" rx="22" fill="#ad7c59" />
+  <!-- Face -->
+  <path d="M92 162 C92 115, 208 115, 208 162 C208 220, 184 252, 150 252 C116 252, 92 220, 92 162 Z" fill="#ad7c59" />
+  <!-- Hair -->
+  <path d="M90 166 C86 110, 120 92, 152 92 C188 92, 214 114, 210 166 C196 146, 174 136, 146 142 C122 147, 102 156, 90 166 Z" fill="#b84a27" />
+  <!-- Eyes -->
+  <path d="M118 178 H134" stroke="#1f1a17" stroke-width="4" stroke-linecap="round" />
+  <path d="M166 178 H182" stroke="#1f1a17" stroke-width="4" stroke-linecap="round" />
+  <!-- Smile -->
+  <path d="M136 212 Q150 222 164 212" stroke="#5c3824" stroke-width="4" stroke-linecap="round" fill="none" />
+</svg>

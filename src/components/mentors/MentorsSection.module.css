@@ -1,0 +1,421 @@
+.section {
+  position: relative;
+  width: 100vw;
+  height: 100%;
+  max-height: 100%;
+  background: #f1f1ef;
+  color: #111111;
+  padding: clamp(1.75rem, 4.2vh, 3.5rem) var(--edge) clamp(2.25rem, 5.5vh, 4.25rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box;
+}
+
+.carousel {
+  --thumb-w: clamp(72px, 6.8vw, 108px);
+  --thumb-h: clamp(106px, 16svh, 160px);
+  --active-w: clamp(240px, 21vw, 320px);
+  --active-h: clamp(410px, 72svh, 620px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    var(--thumb-w) var(--thumb-w) var(--thumb-w) minmax(1.25rem, 1fr)
+    var(--active-w)
+    minmax(1.25rem, 0.75fr) minmax(260px, 1.35fr);
+  grid-template-rows: auto 1fr var(--thumb-h);
+  grid-template-areas:
+    "counter  .       .       .       active  .   details"
+    "heading  heading heading .       active  .   details"
+    "thumb0   thumb1  thumb2  .       active  .   nav";
+  column-gap: clamp(0.65rem, 1.15vw, 1.25rem);
+  row-gap: 1rem;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+/* ── Top Counter ──────────────────────────────────────────────────────────── */
+.topMeta {
+  grid-area: counter;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: start;
+}
+
+.counter {
+  font-size: calc(0.9 * 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+  white-space: nowrap;
+}
+
+.counterMuted {
+  color: #777772;
+}
+
+.autoplayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #73bd5e;
+  flex-shrink: 0;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.autoplayDot[data-paused="true"] {
+  background: #ffc12b;
+  transform: scale(0.85);
+}
+
+/* ── Vertical Heading ─────────────────────────────────────────────────────── */
+.verticalHeadingWrap {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: clamp(0rem, 2vw, 2rem);
+}
+
+.verticalHeading {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: calc(0.9 * clamp(1.05rem, 1.45vw, 1.5rem));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #111111;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ── Layout-only Grid Slot Anchors ────────────────────────────────────────── */
+.slotAnchor {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.slotActive {
+  grid-area: active;
+  align-self: end;
+  width: var(--active-w);
+  height: var(--active-h);
+}
+
+.slotThumb0 {
+  grid-area: thumb0;
+  align-self: end;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+}
+
+.slotThumb1 {
+  grid-area: thumb1;
+  align-self: end;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+}
+
+.slotThumb2 {
+  grid-area: thumb2;
+  align-self: end;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+}
+
+/* ── Persistent Animated Portrait Cards (Positioned over slot anchors) ─────── */
+.flipItem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border-radius: 0;
+  overflow: visible;
+  will-change: left, top, width, height;
+}
+
+.portraitBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #e4e4e0;
+  border-radius: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+
+.flipItem[data-active="true"] .portraitBtn {
+  cursor: default;
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  pointer-events: none;
+}
+
+.flipItem[data-active="false"] .portraitBtn:hover .portraitImg,
+.flipItem[data-active="false"] .portraitBtn:focus-visible .portraitImg {
+  transform: scale(1.06);
+}
+
+/* Hover info below thumbnail (no layout shift) */
+.thumbHoverMeta {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.45rem);
+  width: max-content;
+  max-width: 148px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 6;
+}
+
+.flipItem[data-active="false"]:hover .thumbHoverMeta,
+.flipItem[data-active="false"]:focus-within .thumbHoverMeta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.thumbHoverName {
+  display: block;
+  font-size: calc(0.9 * 0.74rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumbHoverRole {
+  display: block;
+  font-size: calc(0.9 * 0.66rem);
+  line-height: 1.25;
+  color: #666661;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Right Area (Details & Next Button) ───────────────────────────────────── */
+.detailsCell {
+  grid-area: details;
+  align-self: center;
+  padding-top: clamp(1rem, 4vh, 3rem);
+  min-width: 0;
+}
+
+.detailsWrap {
+  width: 100%;
+  max-width: 30rem;
+  min-height: clamp(230px, 34vh, 310px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: calc(0.9 * 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6b66;
+  margin-bottom: 0.75rem;
+}
+
+.eyebrowAccent {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: #ffc12b;
+}
+
+.mask {
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.mentorName {
+  margin: 0;
+  font-size: calc(0.9 * clamp(2rem, 3vw, 3.1rem));
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  color: #111111;
+}
+
+.designation {
+  margin: 0.65rem 0 0;
+  font-size: calc(0.9 * clamp(1rem, 1.25vw, 1.2rem));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.expertise {
+  margin: 0.25rem 0 0;
+  font-size: calc(0.9 * 0.875rem);
+  font-weight: 500;
+  color: #0994c6;
+  letter-spacing: -0.01em;
+}
+
+.quote {
+  margin: 1.25rem 0 0;
+  font-size: calc(0.9 * clamp(0.95rem, 1.1vw, 1.08rem));
+  line-height: 1.55;
+  color: #464642;
+  max-width: 38ch;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: calc(0.9 * 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #111111;
+  text-decoration: none;
+  border-bottom: 1.5px solid #ffc12b;
+  padding-bottom: 2px;
+  transition: gap 200ms ease, border-color 200ms ease;
+}
+
+.profileLink:hover {
+  gap: 0.65rem;
+  border-color: #111111;
+}
+
+.navCell {
+  grid-area: nav;
+  align-self: end;
+}
+
+.navRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nextButton {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffc12b;
+  color: #111111;
+  cursor: pointer;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease;
+}
+
+.nextButton:hover {
+  transform: scale(1.07);
+  background: #ffb80e;
+}
+
+.nextButton:active {
+  transform: scale(0.96);
+}
+
+.nextArrow {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nextButton:hover .nextArrow {
+  transform: translateX(4px);
+}
+
+.navHint {
+  font-size: calc(0.9 * 0.78rem);
+  letter-spacing: 0.04em;
+  color: #6b6b66;
+}
+
+/* ── Tablet ───────────────────────────────────────────────────────────────── */
+@media (max-width: 1080px) and (min-width: 701px) and (orientation: landscape) {
+  .carousel {
+    --thumb-w: clamp(56px, 6vw, 76px);
+    --thumb-h: clamp(82px, 13svh, 118px);
+    --active-w: clamp(190px, 23vw, 250px);
+    --active-h: clamp(330px, 58svh, 480px);
+  }
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
+  .section {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: 4.5rem var(--edge) 4.5rem;
+    overflow: visible;
+  }
+
+  .carousel {
+    --thumb-w: 84px;
+    --thumb-h: 118px;
+    --active-w: min(100%, 340px);
+    --active-h: 410px;
+
+    grid-template-columns: var(--thumb-w) var(--thumb-w) var(--thumb-w) 1fr;
+    grid-template-rows: auto auto var(--active-h) auto var(--thumb-h);
+    grid-template-areas:
+      "counter  counter counter counter"
+      "heading  heading heading heading"
+      "active   active  active  active"
+      "details  details details details"
+      "thumb0   thumb1  thumb2  .";
+    column-gap: 0.75rem;
+    row-gap: 1.25rem;
+    height: auto;
+  }
+
+  .navCell {
+    display: none;
+  }
+
+  .verticalHeadingWrap {
+    justify-content: flex-start;
+    padding-right: 0;
+  }
+
+  .verticalHeading {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: calc(0.9 * 1.75rem);
+  }
+
+  .detailsCell {
+    padding-top: 0;
+  }
+
+  .detailsWrap {
+    min-height: 190px;
+  }
+
+  .thumbHoverMeta {
+    opacity: 1;
+    transform: none;
+  }
+}

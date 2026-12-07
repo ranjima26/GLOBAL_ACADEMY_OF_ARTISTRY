@@ -1,0 +1,81 @@
+.visitor {
+  position: absolute;
+  z-index: 3;
+  bottom: -1px;
+  left: 30vw;
+  width: auto;
+  height: 50svh;
+  aspect-ratio: 198 / 456;
+  overflow: hidden;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.outline {
+  fill: #f1f1f0;
+  stroke: #181817;
+  stroke-width: 2.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.detail {
+  fill: none;
+  stroke-width: 1.55;
+}
+
+.ink {
+  fill: #181817;
+  stroke-width: 1.3;
+}
+
+.pencil {
+  fill: #ff8636;
+  stroke-width: 1.5;
+}
+
+.lid {
+  fill: #f1f1f0;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.smile {
+  opacity: 0;
+}
+
+@media (min-width: 701px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .visitor[data-travelling] {
+    position: fixed;
+  }
+
+  .head {
+    transform-origin: 102px 117px;
+  }
+
+  .torso,
+  .head,
+  .arm,
+  .eye,
+  .lid {
+    will-change: transform;
+  }
+
+  .torso {
+    transform-origin: 91px 313px;
+  }
+
+  .arm {
+    transform-origin: 76px 140px;
+  }
+}
+
+@media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
+  .visitor {
+    left: 28%;
+    height: min(30svh, 46vw);
+  }
+}

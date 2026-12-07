@@ -1,12 +1,15 @@
 import type { NextConfig } from "next";
 
+const staticExport = process.env.GAA_STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(staticExport && { output: "export", images: { unoptimized: true } }),
+  devIndicators: false,
+  cacheComponents: !staticExport,
+  partialPrefetching: !staticExport,
   turbopack: {
     rules: {
-      "*.css": {
+      "*.utilities.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

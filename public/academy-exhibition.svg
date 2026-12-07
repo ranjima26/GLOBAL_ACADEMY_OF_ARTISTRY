@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="785" viewBox="0 0 1500 785">
+  <title>GAA in three shapes</title>
+  <g fill="#f48332">
+    <circle cx="111" cy="160" r="57"/>
+    <circle cx="60" cy="499" r="57"/>
+  </g>
+  <path d="M568 235 C532 157 473 110 383 110 C242 110 163 223 163 385 C163 550 246 670 399 670 C543 670 613 563 613 428 H409"
+    transform="rotate(12 392 390)" stroke="#ffcf36" stroke-width="131" fill="none"/>
+  <path fill="#468ee3" fill-rule="evenodd" d="M701 718 V282 C701 144 780 57 904 57 S1105 144 1105 282 V718 H984 V505 H822 V718 Z
+    M822 389 H984 V282 C984 210 960 172 904 172 S822 210 822 282 Z"/>
+  <path fill="#60be54" fill-rule="evenodd" d="M1087 718 1271 58 H1386 L1496 718 H1371 L1347 565 H1257 L1215 718 Z
+    M1286 455 H1333 L1318 324 Z"/>
+</svg>
