@@ -33,7 +33,7 @@ export const COURSE_REACTIONS: Record<string, CourseReaction> = {
   },
   spatial: {
     courseKey: "spatial",
-    courseTitle: "GRAPHIC DESIGN + 3D With AI – Integration",
+    courseTitle: "Graphic Design + 3D With AI – Integration",
     message: {
       id: "course-spatial",
       text: "Love it! Get ready to explore graphic design, 3D artistry and AI-powered creativity.",
@@ -48,7 +48,7 @@ export const COURSE_REACTIONS: Record<string, CourseReaction> = {
   },
   uiux: {
     courseKey: "uiux",
-    courseTitle: "GRAPHIC DESIGN + UI/UX With AI – Integration",
+    courseTitle: "Graphic Design + UI/UX With AI – Integration",
     message: {
       id: "course-uiux",
       text: "Fantastic! Create beautiful and meaningful digital experiences.",

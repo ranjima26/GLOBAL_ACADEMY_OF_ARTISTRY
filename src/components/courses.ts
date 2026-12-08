@@ -1,7 +1,7 @@
 export const courses = [
   {
     num: "01",
-    title: "GRAPHIC DESIGN + UI/UX With AI – Integration",
+    title: "Graphic Design + UI/UX With AI – Integration",
     category: "AI INTEGRATION",
     duration: "8 MOS",
     crashCourse: "8 Months of Training + 2-Month Internship at Yellowtooths",
@@ -13,7 +13,7 @@ export const courses = [
   },
   {
     num: "02",
-    title: "GRAPHIC DESIGN + 3D With AI – Integration",
+    title: "Graphic Design + 3D With AI – Integration",
     category: "3D & SPATIAL",
     duration: "8 MOS",
     crashCourse: "8 Months of Training + 2-Month Internship at Yellowtooths",

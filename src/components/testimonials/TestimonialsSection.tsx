@@ -19,7 +19,7 @@ const TESTIMONIALS: VideoTestimonial[] = [
   {
     id: "vt-1",
     name: "Ananya Suresh",
-    course: "GRAPHIC DESIGN + UI/UX With AI",
+    course: "Graphic Design + UI/UX With AI",
     duration: "0:48",
     poster: "/mentors/mentor-2.jpg",
     quote:
@@ -37,7 +37,7 @@ const TESTIMONIALS: VideoTestimonial[] = [
   {
     id: "vt-3",
     name: "Devika Nair",
-    course: "GRAPHIC DESIGN + 3D With AI",
+    course: "Graphic Design + 3D With AI",
     duration: "0:54",
     poster: "/mentors/mentor-4.jpg",
     quote:

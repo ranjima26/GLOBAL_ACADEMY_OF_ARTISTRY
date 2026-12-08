@@ -141,7 +141,6 @@ export default function Works() {
             >
               <span className={styles.frame}><CourseArt art={item.art} color={item.color} /></span>
               <span className={styles.caption}>
-                <span className={styles.cardNum}>{item.num}</span>
                 <span className={styles.title}>{item.title}</span>
                 <span className={styles.tag}>{item.category} · {item.duration}</span>
               </span>
@@ -167,7 +166,6 @@ export default function Works() {
           <CourseArt art={course.art} color={course.color} />
           <div className={styles.description}>
             <div className={styles.sheetMeta}>
-              <span className={styles.sheetNum}>{course.num}</span>
               <span className={styles.sheetCategory}>{course.category}</span>
               <span className={styles.sheetDuration}>{course.duration}</span>
             </div>

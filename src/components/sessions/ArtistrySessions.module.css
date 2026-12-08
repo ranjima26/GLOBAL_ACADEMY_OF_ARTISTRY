@@ -5,9 +5,7 @@
   height: 100%;
   background: #f5f4ef;
   color: #141414;
-  padding: max(4.25rem, calc(clamp(1rem, 2.2vh, 2.4rem) + clamp(2.8rem, 3.6vw, 4.75rem) + 0.75rem))
-    var(--edge, clamp(1.5rem, 5vw, 6rem))
-    clamp(1.5rem, 3.5vh, 2.75rem);
+  padding: max(4.25rem, calc(clamp(1rem, 2.2vh, 2.4rem) + clamp(2.8rem, 3.6vw, 4.75rem) + 0.75rem)) var(--edge, clamp(1.5rem, 5vw, 6rem)) clamp(1.5rem, 3.5vh, 2.75rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -19,6 +17,7 @@
 .section::before {
   content: "";
   position: absolute;
+  z-index: 0;
   top: 0;
   bottom: 0;
   left: -29px;
@@ -28,6 +27,21 @@
   background-size: 30px 96px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='96' viewBox='0 0 30 96'%3E%3Cpath d='M30 0H15C4 16 4 32 15 48C23 64 23 80 15 96H30Z' fill='%23f5f4ef'/%3E%3C/svg%3E");
   filter: drop-shadow(-1px 0 0 rgb(18 18 18 / 8%));
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  bottom: 0;
+  left: -29px;
+  width: 30px;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-size: 30px 96px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='96' viewBox='0 0 30 96'%3E%3Cpath d='M0 0H15C4 16 4 32 15 48C23 64 23 80 15 96H0Z' fill='%23f1f1f0'/%3E%3C/svg%3E");
+  filter: drop-shadow(1px 0 0 rgb(18 18 18 / 8%));
 }
 
 .header {
@@ -69,9 +83,12 @@
 }
 
 .trackViewport {
-  width: calc(100% + 2 * var(--edge, clamp(1.5rem, 5vw, 6rem)));
-  margin-inline: calc(var(--edge, clamp(1.5rem, 5vw, 6rem)) * -1);
-  padding-inline: var(--edge, clamp(1.5rem, 5vw, 6rem));
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 2 * var(--edge, clamp(1.5rem, 5vw, 6rem)) + 29px);
+  margin-left: calc(var(--edge, clamp(1.5rem, 5vw, 6rem)) * -1 - 29px);
+  margin-right: calc(var(--edge, clamp(1.5rem, 5vw, 6rem)) * -1);
+  padding-inline: 0;
   overflow: hidden;
   padding-block: 1.75rem;
   margin-block: -1.75rem;
@@ -133,12 +150,10 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgb(16 16 15 / 88%) 0%,
-    rgb(16 16 15 / 28%) 48%,
-    rgb(16 16 15 / 18%) 100%
-  );
+  background: linear-gradient(to top,
+      rgb(16 16 15 / 88%) 0%,
+      rgb(16 16 15 / 28%) 48%,
+      rgb(16 16 15 / 18%) 100%);
   pointer-events: none;
 }
 
@@ -353,7 +368,8 @@
   }
 }
 
-@media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
+@media (max-width: 700px),
+(max-width: 1100px) and (orientation: portrait) {
   .section {
     width: 100%;
     min-height: auto;
@@ -362,14 +378,16 @@
     overflow-x: clip !important;
   }
 
-  .section::before {
+  .section::before,
+  .section::after {
     display: none;
   }
 
   .trackViewport {
+    width: calc(100% + 2 * var(--edge, 1.5rem));
     overflow: hidden;
     margin-inline: calc(var(--edge, 1.5rem) * -1);
-    padding-inline: var(--edge, 1.5rem);
+    padding-inline: 0;
     padding-block: 1.5rem;
     margin-block: -1.5rem;
   }

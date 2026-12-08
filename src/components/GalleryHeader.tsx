@@ -1,14 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { courses, type Course } from "./courses";
-
-const symbols: Record<Course["art"], React.ReactNode> = {
-  uiux:      <><path d="M4 6h16M4 10h10M4 14h7M14 12l5 3-5 3v-6Z" /></>,
-  spatial:   <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9" /></>,
-  film:      <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5" /></>,
-  marketing: <><path d="M3 17l5-5 4 4 5-7 4 4" /></>,
-};
 
 export default function GalleryHeader() {
   const header = useRef<HTMLElement>(null);
@@ -137,15 +129,6 @@ export default function GalleryHeader() {
         <nav aria-label="Explore the academy">
           <div className="menu-group">
             <a className="menu-link" href="#courses">Courses<span className="direction-arrow" aria-hidden="true" /></a>
-            <div className="course-marks" role="group" aria-label="Jump to a course">
-              {courses.map((course) => (
-                <a href={`#course-${course.art}`} key={course.art} aria-label={course.title} title={course.title}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
-                    {symbols[course.art]}
-                  </svg>
-                </a>
-              ))}
-            </div>
           </div>
           <div className="menu-group">
             <a className="menu-link" href="#artistry-sessions">Artistry Sessions<span className="direction-arrow" aria-hidden="true" /></a>
