@@ -3,7 +3,7 @@ export const courses = [
     num: "01",
     title: "Graphic Design + UI/UX With AI – Integration",
     category: "AI INTEGRATION",
-    duration: "8 MOS",
+    duration: "8 MONTHS",
     crashCourse: "8 Months of Training + 2-Month Internship at Yellowtooths",
     description:
       "Master high-fidelity interface design, design systems in Figma, generative AI prototyping, and user journey mapping with direct mentorship from commercial studio practitioners.",
@@ -15,7 +15,7 @@ export const courses = [
     num: "02",
     title: "Graphic Design + 3D With AI – Integration",
     category: "3D & SPATIAL",
-    duration: "8 MOS",
+    duration: "8 MONTHS",
     crashCourse: "8 Months of Training + 2-Month Internship at Yellowtooths",
     description:
       "Bridge traditional commercial graphic design with cutting-edge 3D spatial simulation, Blender, Cinema 4D, and AI-assisted procedural shaders and lighting.",
@@ -27,7 +27,7 @@ export const courses = [
     num: "03",
     title: "Film Poster Design",
     category: "CINEMA KEY ART",
-    duration: "3 MOS",
+    duration: "3 MONTHS",
     crashCourse: "Crash Course: 3 Months",
     description:
       "Master the high-stakes art of cinematic key art, title typography, complex photo manipulation, and atmospheric lighting straight from Yellowtooths commercial studio workflows.",
@@ -39,7 +39,7 @@ export const courses = [
     num: "04",
     title: "Digital Marketing with AI Tools",
     category: "AI MARKETING & ADS",
-    duration: "3 MOS",
+    duration: "3 MONTHS",
     crashCourse: "Crash Course: 3 Months",
     description:
       "Master the full growth funnel: Meta and Google Performance Max ad architecture, AI-driven creative copywriting, viral social systems, and analytics-driven scaling.",
